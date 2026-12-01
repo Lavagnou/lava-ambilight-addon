@@ -1,5 +1,5 @@
 name: Lava Ambilight
-version: "0.1.2"
+version: "0.1.5"
 slug: lava_ambilight
 # Image précompilée publiée par la CI ({arch} : aarch64 ou amd64).
 image: ghcr.io/lavagnou/{arch}-lava-ambilight
@@ -22,10 +22,12 @@ services:
   - mqtt:want
 options:
   flatbuffers_port: 19401
+  hdr_signal_port: 8090
   discovery: true
   web_on_network: false
 schema:
   flatbuffers_port: port
+  hdr_signal_port: int(0,65535)
   discovery: bool
   web_on_network: bool
   mqtt_host: str?

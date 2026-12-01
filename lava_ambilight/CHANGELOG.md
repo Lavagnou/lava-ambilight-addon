@@ -1,5 +1,21 @@
 # Changelog
 
+## 0.1.5
+
+- Pour les affichages (vue 3D…) : `GET api/geometry` donne la position de chaque LED dans l'image, et le WebSocket `api/leds` les couleurs envoyées à chaque LED, en direct (au plus 30 trames par seconde). Lecture seule.
+
+## 0.1.4
+
+- Sources HDR : quand la TV passe en HDR (signal de PicCap, comme pour HyperHDR, sur le port 8090), l'image est convertie en SDR (PQ, tone mapping BT.2390, BT.2020 → BT.709). L'aperçu ressemble à l'écran.
+- Réglages : détection automatique, toujours SDR ou toujours HDR ; blanc de l'image HDR ; part de conversion par lampe (0 % = l'image telle que reçue).
+- Home Assistant : « Source en HDR » et « Mode HDR ».
+- Nouvelle option de l'add-on : « Port du signal HDR » (8090 ; 0 pour ne pas écouter).
+
+## 0.1.3
+
+- Fondus : à l'allumage et à l'extinction, la lampe fait son propre fondu avec les couleurs de l'écran, sans flash de sa couleur à elle. Quand la synchro est armée ou coupée, fondu entre les couleurs de la lampe et celles de l'écran (réglage « Fondu » par lampe).
+- État des lampes armées suivi par leur WebSocket : l'allumage est vu tout de suite, et plus de lecture HTTP toutes les 400 ms. Retour à la lecture HTTP si la lampe refuse le WebSocket.
+
 ## 0.1.2
 
 - Correction de l'image, commune à toutes les lampes : luminosité, contraste, saturation, température et gains rouge, vert, bleu. Elle sert à défaire les réglages de la TV que l'émetteur capture avec l'image ; l'aperçu montre l'image corrigée.

@@ -26,6 +26,7 @@ relancez pas l'installation pendant ce temps).
 | Option | Rôle |
 |---|---|
 | Port des émetteurs Hyperion | Port TCP où l'émetteur envoie l'image. **19401 par défaut**, car 19400 est celui de l'add-on Hyperion ; une fois Hyperion arrêté, vous pouvez repasser sur 19400. |
+| Port du signal HDR | Port où PicCap signale que la TV passe en HDR, comme à HyperHDR. **8090**, le port de l'add-on Hyperion : arrêtez celui-ci. 0 pour ne pas écouter. |
 | Découverte des WLED | Cherche les WLED du réseau pour les ajouter en un clic. |
 | Interface ouverte au réseau | Par défaut, l'interface n'est accessible que depuis la barre latérale de Home Assistant. Activé, elle l'est aussi sur `http://<adresse du Home Assistant>:8420`, sans mot de passe. |
 | Broker MQTT | Vide : celui de Home Assistant (add-on Mosquitto) est utilisé automatiquement. |
@@ -55,6 +56,44 @@ Avec le broker MQTT de Home Assistant, ces entités apparaissent d'elles-mêmes 
 - `binary_sensor` **Source active**, `sensor` **Images par seconde**.
 
 Une lampe rangée dans un groupe est commandée par les entités du groupe.
+
+## Films en HDR
+
+Une TV LG capture les contenus HDR avant de les adapter à son écran : reçue telle quelle, l'image
+paraît sombre et terne. Lava Ambilight la convertit (PQ, tone mapping BT.2390, BT.2020 → BT.709).
+
+- **Détection** : PicCap signale le mode de la TV si son option « nohdr » est désactivée (réglage par
+  défaut), sur le port 8090. Si PicCap a déjà parlé à Hyperion sur ce port, redémarrez-le une fois
+  après l'avoir pointé vers Lava Ambilight. Le réglage « Détection » permet aussi de forcer SDR ou HDR.
+- **Blanc de l'image HDR** : plus bas, l'image convertie est plus claire.
+- **Conversion HDR** de chaque lampe : 100 % = comme l'écran, 0 % = l'image telle que reçue (plus
+  sombre), ou entre les deux.
+- Dans Home Assistant : `binary_sensor` **Source en HDR** et `select` **Mode HDR**.
+
+## Fondus
+
+- À l'allumage et à l'extinction, la lampe fait son propre fondu, avec les couleurs de l'écran.
+- Quand la synchro est armée ou coupée (et quand l'image disparaît), la lampe passe en douceur de ses
+  couleurs à celles de l'écran, et inversement. Réglage « Fondu » de chaque lampe : comme la lampe (sa
+  transition), aucun, ou une durée jusqu'à 1,5 s.
+
+L'état des lampes dont la synchro est armée est suivi par leur WebSocket. Une petite WLED (ESP8266)
+n'accepte que 3 clients WebSocket, dont souvent déjà l'intégration WLED de Home Assistant : évitez de
+garder plusieurs pages WLED ouvertes en même temps. Si une lampe refuse le WebSocket, Lava Ambilight
+le signale et la lit par HTTP.
+
+## Pour une vue 3D ou un tableau de bord
+
+Lecture seule, par l'ingress comme l'interface (`/api/hassio_ingress/<jeton>/…`) :
+
+- `GET api/geometry` : pour chaque lampe, la position de chaque LED dans l'image (`leds`, de 0 à 1, x
+  de gauche à droite, y de haut en bas, dans l'ordre d'envoi), la zone qu'elle regarde (`areas`), le
+  côté de l'écran pour une bande autour de l'écran (`edges`), la matrice, le gamma, et `revision`.
+- WebSocket `api/leds` : trames binaires, petit-boutistes, au plus 30 par seconde (une par seconde
+  sans changement) : `u8 version = 1, u8 nombre de lampes, u32 révision`, puis par lampe
+  `u8 longueur de l'id, id, u8 envoi (0/1), u8 luminosité WLED, u16 nombre de LED, RGB × LED`.
+  Les couleurs sont celles envoyées à la lampe (niveaux de LED, gamma compris) ; aucune quand rien
+  n'est envoyé. Quand `révision` change, relire `api/geometry`.
 
 ## Réglages côté WLED
 

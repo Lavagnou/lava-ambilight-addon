@@ -5,6 +5,12 @@ configuration:
       TCP port where PicCap and other Hyperion senders send the picture.
       19401 by default, as 19400 is used by the Hyperion add-on. Once
       Hyperion is stopped, you can switch back to 19400.
+  hdr_signal_port:
+    name: HDR signal port
+    description: >-
+      Port where PicCap reports that the TV switches to HDR (as for HyperHDR);
+      Lava Ambilight then converts the picture. 8090 by default, the port of the
+      Hyperion add-on, which must be stopped. 0 to disable.
   discovery:
     name: WLED discovery
     description: Look for WLED devices on the network (mDNS) to add them in one click.
