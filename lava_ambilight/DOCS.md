@@ -38,7 +38,11 @@ relancez pas l'installation pendant ce temps).
 2. **Régler chaque lampe** : disposition, zone de l'écran (cadre à déplacer sur l'image), couleurs,
    préréglage. L'aperçu sur l'écran montre ce que regarde chaque LED ; la première est en rouge.
 3. **Pointer l'émetteur** vers l'adresse de Home Assistant, sur le port choisi.
-4. **Armer la synchro** de la lampe (interrupteur « Synchro », ou l'entité Home Assistant
+4. **Corriger l'image si besoin** : la TV applique ses propres réglages (mode image, température…)
+   et l'émetteur capture l'image ainsi modifiée. La section « Correction de l'image » (luminosité,
+   contraste, saturation, température, gains rouge, vert, bleu) les compense pour toutes les lampes
+   d'un coup ; chaque lampe garde ses propres réglages, dont sa température, appliqués ensuite.
+5. **Armer la synchro** de la lampe (interrupteur « Synchro », ou l'entité Home Assistant
    « Synchro … »).
 
 ## Dans Home Assistant

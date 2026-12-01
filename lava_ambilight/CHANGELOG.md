@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.1.2
+
+- Correction de l'image, commune à toutes les lampes : luminosité, contraste, saturation, température et gains rouge, vert, bleu. Elle sert à défaire les réglages de la TV que l'émetteur capture avec l'image ; l'aperçu montre l'image corrigée.
+- Température du blanc réglable sur chaque lampe.
+
 ## 0.1.1
 
 - Image précompilée : l'installation télécharge l'add-on au lieu de le compiler sur la machine.
