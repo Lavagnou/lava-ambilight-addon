@@ -1,0 +1,24 @@
+configuration:
+  flatbuffers_port:
+    name: Hyperion senders port
+    description: >-
+      TCP port where PicCap and other Hyperion senders send the picture.
+      19401 by default, as 19400 is used by the Hyperion add-on. Once
+      Hyperion is stopped, you can switch back to 19400.
+  discovery:
+    name: WLED discovery
+    description: Look for WLED devices on the network (mDNS) to add them in one click.
+  web_on_network:
+    name: Web interface on the network
+    description: >-
+      Make the interface reachable on port 8420 from the whole local network,
+      not only from the Home Assistant sidebar. It has no password.
+  mqtt_host:
+    name: MQTT broker
+    description: Leave empty to use the Home Assistant one.
+  mqtt_port:
+    name: MQTT port
+  mqtt_user:
+    name: MQTT user
+  mqtt_password:
+    name: MQTT password

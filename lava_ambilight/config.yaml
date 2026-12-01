@@ -1,0 +1,34 @@
+name: Lava Ambilight
+version: "0.1.1"
+slug: lava_ambilight
+# Image précompilée publiée par la CI ({arch} : aarch64 ou amd64).
+image: ghcr.io/lavagnou/{arch}-lava-ambilight
+url: https://github.com/Lavagnou/lava-ambilight-addon
+description: Synchro écran → lampes WLED, compatible avec les émetteurs Hyperion (PicCap, grabbers…).
+arch:
+  - aarch64
+  - amd64
+init: false
+startup: application
+boot: auto
+# Réseau de l'hôte : découverte des WLED (mDNS), couleurs envoyées en UDP,
+# émetteurs Hyperion qui se connectent au port FlatBuffers.
+host_network: true
+ingress: true
+ingress_port: 8420
+panel_icon: mdi:television-ambient-light
+panel_title: Lava Ambilight
+services:
+  - mqtt:want
+options:
+  flatbuffers_port: 19401
+  discovery: true
+  web_on_network: false
+schema:
+  flatbuffers_port: port
+  discovery: bool
+  web_on_network: bool
+  mqtt_host: str?
+  mqtt_port: port?
+  mqtt_user: str?
+  mqtt_password: password?
