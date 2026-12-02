@@ -76,6 +76,12 @@ paraît sombre et terne. Lava Ambilight la convertit (PQ, tone mapping BT.2390, 
 - Quand la synchro est armée ou coupée (et quand l'image disparaît), la lampe passe en douceur de ses
   couleurs à celles de l'écran, et inversement. Réglage « Fondu » de chaque lampe : comme la lampe (sa
   transition), aucun, ou une durée jusqu'à 1,5 s.
+- Les couleurs de la lampe sont celles qu'elle affiche vraiment : Lava Ambilight lit sa correction
+  gamma (`/json/cfg`), que WLED applique à ses effets mais pas au temps réel.
+- Une lampe éteinte dont la synchro attend de pouvoir envoyer (synchro armée, image de l'écran) est
+  relue toutes les 150 ms, pour voir son allumage à temps ; pendant la synchro, toutes les 500 ms.
+- Le journal de l'add-on note, par lampe et à la milliseconde (UTC), chaque allumage, extinction,
+  fondu, changement de synchro (avec les commandes reçues par MQTT) et le rendu WLED lu.
 
 L'état des lampes dont la synchro est armée est suivi par leur WebSocket. Une petite WLED (ESP8266)
 n'accepte que 3 clients WebSocket, dont souvent déjà l'intégration WLED de Home Assistant : évitez de
@@ -101,7 +107,8 @@ Lecture seule, par l'ingress comme l'interface (`/api/hassio_ingress/<jeton>/…
 - **Remplacement en direct** (« live override », `lor`) : à 1 ou 2, la lampe ignore le temps réel, et
   Lava Ambilight la laisse tranquille. Laissez-le à 0 sur les lampes synchronisées.
 - **Force max brightness** (page Sync) : à activer si la synchro doit toujours tourner à pleine
-  luminosité ; sinon, la luminosité réglée sur la lampe s'applique.
+  luminosité ; sinon, la luminosité réglée sur la lampe s'applique. Activé, il empêche aussi le fondu
+  d'extinction de la lampe pendant la synchro : elle s'éteint d'un coup à la fin du temps réel.
 
 ## En cas de souci
 

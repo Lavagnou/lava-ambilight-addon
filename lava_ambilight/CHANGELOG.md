@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.1.7
+
+- Fondus : passage par le blanc corrigé. WLED corrige le gamma des couleurs de ses effets mais pas du temps réel : une couleur réglée `[255, 180, 100]` s'affiche ambre, et Lava visait jusqu'ici la valeur réglée, bien plus blanche. Lava lit maintenant les réglages de la lampe (`/json/cfg`, lecture seule, toutes les 10 min) et vise ce qu'elle affiche.
+- Fondu de sortie : l'image de la lampe pouvait être lue juste après le début du flux, et montrer l'écran au lieu de la lampe ; le fondu allait alors de l'écran à l'écran, puis la lampe sautait à sa couleur. Cette image est maintenant écartée.
+- Allumage : WLED 16 l'annonce par le WebSocket avec 1,2 s de retard. Une lampe éteinte dont la synchro attend (armée, image de l'écran) est relue toutes les 150 ms ; pendant la synchro, toutes les 500 ms.
+- Journal : chaque changement de synchro (et la commande MQTT qui l'a demandé), l'état des interrupteurs au démarrage, le rendu WLED de chaque lampe. Une commande MQTT « retenue » par le broker est ignorée et signalée : rejouée à chaque reconnexion, elle couperait la synchro au redémarrage.
+
 ## 0.1.6
 
 - Allumage : WLED retient ses envois d'état pendant 1 s après chacun ; Lava relit maintenant l'état par HTTP pendant ce délai et voit l'allumage en 0,2 s au lieu de jusqu'à 1,2 s. Le fondu d'allumage de la lampe se fait avec les couleurs de l'écran.
