@@ -73,6 +73,9 @@ paraît sombre et terne. Lava Ambilight la convertit (PQ, tone mapping BT.2390, 
 ## Fondus
 
 - À l'allumage et à l'extinction, la lampe fait son propre fondu, avec les couleurs de l'écran.
+- Une lampe éteinte pendant la synchro (synchro armée, image de l'écran) continue de recevoir un flux de
+  veille, 10 fois par seconde : elle reste éteinte, et quand on la rallume, elle s'allume directement
+  sur les couleurs de l'écran. Ce flux s'arrête avec la synchro, l'image, ou si la lampe ne répond plus.
 - Quand la synchro est armée ou coupée (et quand l'image disparaît), la lampe passe en douceur de ses
   couleurs à celles de l'écran, et inversement. Réglage « Fondu » de chaque lampe : comme la lampe (sa
   transition), aucun, ou une durée jusqu'à 1,5 s.

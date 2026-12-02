@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.1.9
+
+- Rallumage sans flash de la couleur de la lampe : une lampe éteinte pendant la synchro (armée, image de l'écran) garde un flux de veille (10 paquets/s, délai 10 s). Elle reste éteinte et en temps réel ; rallumée, son fondu d'allumage se fait sur les couleurs de l'écran. Ce flux ne fait que prolonger un flux jamais interrompu ; il cesse si la lampe ne répond plus pendant 3 s, sort du temps réel, ou si la synchro est coupée ou l'image perdue.
+- Fondus d'armement et de désarmement à pas réguliers pour l'œil (échelle gamma 2,2) : les deux sens paraissent de même durée.
+- Un état reçu par le WebSocket qui contredit une relecture HTTP arrivée juste avant n'est plus pris tel quel : on relit.
+- Journal : couleur visée par chaque fondu (1re LED), et pour chaque lampe la puce, le nombre de LED, la version de WLED et l'option « temps réel sur le segment principal seulement ».
+
 ## 0.1.8
 
 - Armement : l'image de la lampe est toujours relue avant le fondu d'entrée (0,1 s environ), au lieu de reprendre une image gardée, qui pouvait dater. Sans réponse en 0,8 s, l'image gardée sert, sinon la couleur réglée. Le désarmement revient vers cette image, lue juste avant l'armement.
