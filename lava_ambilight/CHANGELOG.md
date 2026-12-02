@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.1.8
+
+- Armement : l'image de la lampe est toujours relue avant le fondu d'entrée (0,1 s environ), au lieu de reprendre une image gardée, qui pouvait dater. Sans réponse en 0,8 s, l'image gardée sert, sinon la couleur réglée. Le désarmement revient vers cette image, lue juste avant l'armement.
+- Journal : âge de l'image de la lampe utilisée pour chaque fondu.
+
 ## 0.1.7
 
 - Fondus : passage par le blanc corrigé. WLED corrige le gamma des couleurs de ses effets mais pas du temps réel : une couleur réglée `[255, 180, 100]` s'affiche ambre, et Lava visait jusqu'ici la valeur réglée, bien plus blanche. Lava lit maintenant les réglages de la lampe (`/json/cfg`, lecture seule, toutes les 10 min) et vise ce qu'elle affiche.

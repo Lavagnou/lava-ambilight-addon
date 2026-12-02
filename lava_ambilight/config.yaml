@@ -1,5 +1,5 @@
 name: Lava Ambilight
-version: "0.1.7"
+version: "0.1.8"
 slug: lava_ambilight
 # Image précompilée publiée par la CI ({arch} : aarch64 ou amd64).
 image: ghcr.io/lavagnou/{arch}-lava-ambilight
