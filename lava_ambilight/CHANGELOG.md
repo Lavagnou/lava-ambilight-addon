@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.1.6
+
+- Allumage : WLED retient ses envois d'état pendant 1 s après chacun ; Lava relit maintenant l'état par HTTP pendant ce délai et voit l'allumage en 0,2 s au lieu de jusqu'à 1,2 s. Le fondu d'allumage de la lampe se fait avec les couleurs de l'écran.
+- Synchro armée moins de 2 s après l'allumage : envoi immédiat, sans fondu depuis la couleur de la lampe.
+- Lampe éteinte pendant ou juste après la coupure de la synchro : elle s'assombrit avec ce qu'elle affiche, sans continuer vers sa couleur propre.
+- Journal : chaque allumage, extinction, fondu et premier paquet, par lampe, à la milliseconde (UTC).
+
 ## 0.1.5
 
 - Pour les affichages (vue 3D…) : `GET api/geometry` donne la position de chaque LED dans l'image, et le WebSocket `api/leds` les couleurs envoyées à chaque LED, en direct (au plus 30 trames par seconde). Lecture seule.
